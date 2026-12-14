@@ -1,0 +1,54 @@
+{
+  "format": "wallplay.world-template",
+  "description": "Un terrain, trois étoiles et une étagère. Calez le terrain sur le mur, puis posez les étoiles sur de vrais objets.",
+  "shapes": [
+    {
+      "id": "field",
+      "name": "Terrain",
+      "role": "playable",
+      "kind": "quad",
+      "points": [{ "x": 0.08, "y": 0.1 }, { "x": 0.92, "y": 0.1 }, { "x": 0.92, "y": 0.9 }, { "x": 0.08, "y": 0.9 }],
+      "hint": "Le pan de mur où l'on joue. Calez ses 4 coins sur les bords du mur libre."
+    },
+    {
+      "id": "start",
+      "name": "Départ",
+      "role": "spawn",
+      "kind": "quad",
+      "points": [{ "x": 0.12, "y": 0.42 }, { "x": 0.2, "y": 0.42 }, { "x": 0.2, "y": 0.58 }, { "x": 0.12, "y": 0.58 }],
+      "hint": "Les joueurs partent d'ici, au milieu à gauche."
+    },
+    {
+      "id": "star1",
+      "name": "Étoile 1",
+      "role": "goal",
+      "kind": "quad",
+      "points": [{ "x": 0.16, "y": 0.18 }, { "x": 0.24, "y": 0.18 }, { "x": 0.24, "y": 0.32 }, { "x": 0.16, "y": 0.32 }],
+      "hint": "Posez-la sur un objet du mur : un cadre, une horloge."
+    },
+    {
+      "id": "star2",
+      "name": "Étoile 2",
+      "role": "goal",
+      "kind": "quad",
+      "points": [{ "x": 0.76, "y": 0.18 }, { "x": 0.84, "y": 0.18 }, { "x": 0.84, "y": 0.32 }, { "x": 0.76, "y": 0.32 }],
+      "hint": "Une autre étoile, loin de la première."
+    },
+    {
+      "id": "star3",
+      "name": "Étoile 3",
+      "role": "goal",
+      "kind": "quad",
+      "points": [{ "x": 0.46, "y": 0.68 }, { "x": 0.54, "y": 0.68 }, { "x": 0.54, "y": 0.82 }, { "x": 0.46, "y": 0.82 }],
+      "hint": "Une troisième étoile, en bas du terrain."
+    },
+    {
+      "id": "shelf",
+      "name": "Étagère",
+      "role": "obstacle",
+      "kind": "quad",
+      "points": [{ "x": 0.34, "y": 0.46 }, { "x": 0.66, "y": 0.46 }, { "x": 0.66, "y": 0.52 }, { "x": 0.34, "y": 0.52 }],
+      "hint": "Un obstacle que les billes contournent : une étagère ou un rebord."
+    }
+  ]
+}

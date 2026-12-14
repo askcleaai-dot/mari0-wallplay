@@ -1,0 +1,45 @@
+{
+  "format": "wallplay.game",
+  "protocol": 1,
+  "id": "etoile-mur",
+  "name": "Étoile murale",
+  "version": "0.1.0",
+  "description": "Chaque joueur promène une bille sur le mur et attrape les étoiles. Le premier à 3 points gagne.",
+  "authors": ["Exemple WallPlay"],
+  "license": "MIT",
+  "homepage": "https://github.com/askcleaai-dot/mari0-wallplay",
+  "cover": "cover.svg",
+  "runtime": { "mode": "web", "entry": "index.html" },
+  "players": { "min": 1, "max": 4 },
+  "roles": {
+    "playable": {
+      "min": 1,
+      "max": 1,
+      "label": "Terrain",
+      "description": "Là où les billes se déplacent.",
+      "examples": ["le pan de mur entier", "le mur au-dessus d'un canapé"]
+    },
+    "goal": {
+      "min": 1,
+      "label": "Étoile",
+      "description": "La toucher rapporte un point.",
+      "examples": ["un cadre", "une horloge", "une applique"]
+    },
+    "obstacle": {
+      "description": "Les billes ne passent pas au travers.",
+      "examples": ["une étagère", "un rebord de fenêtre"]
+    },
+    "spawn": {
+      "label": "Départ",
+      "description": "Les billes partent d'ici."
+    },
+    "forbidden": {
+      "description": "Jamais éclairée, et infranchissable.",
+      "examples": ["une fenêtre", "un miroir", "une télévision"]
+    }
+  },
+  "controls": {
+    "move": "Déplacer sa bille"
+  },
+  "world": "world.json"
+}

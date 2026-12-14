@@ -1,8 +1,10 @@
 # Ajouter un jeu au catalogue WallPlay en ligne
 
-WallPlay en ligne est le site où un joueur choisit un jeu, mappe son mur (ou joue avec le monde d’exemple) et lance la partie dans le navigateur. Un développeur y dépose une archive `.zip`. Le site vérifie le manifeste avec les mêmes règles que l’application, puis publie le jeu.
+Un développeur dépose son jeu avec **son propre compte** et y joue dans le navigateur. Le code source de mappingprojo n’est pas nécessaire : le site vérifie le zip avec le protocole WallPlay (version 1, schémas de `@wallplay/protocol`) et lance la partie tout seul.
 
-Ouvrez le site, puis la page **Déposer un jeu** (adresse se terminant par `/#/deposer`). L’adresse exacte est celle réglée dans l’application : Réglages › Boutique. Elle peut aussi être donnée au démarrage avec `WALLPLAY_STORE_URL`.
+Le dossier [exemple-en-ligne](../exemple-en-ligne) est un jeu complet qui passe ces contrôles. Copiez-le, changez l’`id`, et déposez-le. Le fichier `wallplay.js` tient la conversation avec la plateforme ; il reprend le client du SDK (`sdk/client-ts`) sans en dépendre.
+
+Ouvrez le site WallPlay, page **Déposer un jeu** (`/#/deposer`). L’adresse est celle de Réglages › Boutique dans l’application, ou la variable `WALLPLAY_STORE_URL`.
 
 ## Ce que le site publie
 
@@ -154,6 +156,10 @@ Mari0 montre un monde plus riche : `mari0-wallplay/world.json` (plateformes, ét
 
 ## 3. Parler à WallPlay
 
+`exemple-en-ligne/wallplay.js` le fait déjà. `gameId` et `gameVersion` dans `new WallPlayClient({ … })` sont ceux de `game.json`.
+
+WallPlay ouvre la page avec `#wallplay=<url>&token=<jeton>&protocol=1`. En ligne, l’adresse WebSocket est `ws://127.0.0.1:9/wallplay-bridge` : elle ne sort pas du navigateur, un script injecté par le site la transforme en messages vers la page. Le jeu ouvre simplement `new WebSocket` sur l’adresse lue dans le fragment. Sur l’application de bureau, la même adresse est une vraie WebSocket locale. Le même zip fonctionne des deux côtés.
+
 Le jeu dessine à `output.width` × `output.height`, sur fond **noir**. Sur le mur, le noir est transparent. Le jeu dessine son monde. WallPlay dessine le décor et garde les zones `forbidden` noires. Le jeu traite quand même ces zones comme des obstacles.
 
 WallPlay lance la page et ajoute dans l’adresse `#wallplay=<url>&token=<jeton>`. Le jeu ouvre cette WebSocket et envoie des objets JSON, un par message texte.
@@ -208,29 +214,29 @@ Fin de partie :
 
 `winner` vaut `null` en cas d’égalité ou d’arrêt sans vainqueur.
 
-Avec le client TypeScript `@wallplay/client` (SDK WallPlay), les mêmes étapes tiennent en quelques lignes. `gameId` et `gameVersion` restent ceux du manifeste.
-
-```ts
-import { WallPlayClient, shapesOf } from '@wallplay/client';
-
-const client = new WallPlayClient({ gameId: 'mon-jeu', gameVersion: '0.1.0' });
-
-client.on('level', (level) => {
-  canvas.width = level.output.width;
-  canvas.height = level.output.height;
-  monde = construire(level); // shapesOf(level, 'playable'), 'obstacle', 'goal', …
-  client.ready();
-});
-
-client.on('stop', () => {
-  client.end(scores, gagnant);
-  client.bye();
-});
-
-await client.connect();
-// dans la boucle : client.inputOf(indexDuJoueur)
-// à la victoire : client.end(scores, indexDuGagnant)
+```html
+<script src="wallplay.js"></script>
+<script>
+  const client = new WallPlayClient({ gameId: 'mon-jeu', gameVersion: '0.1.0' });
+  client.on('level', (level) => {
+    canvas.width = level.output.width;
+    canvas.height = level.output.height;
+    monde = construire(level); // level.shapes, role 'playable', 'obstacle', 'goal'…
+    client.ready();
+  });
+  client.on('stop', () => {
+    if (client.started) client.end(scores, gagnant);
+    client.bye();
+  });
+  client.connect();
+  // dans la boucle : client.inputOf(indexDuJoueur)
+  // à la victoire : client.end(scores, indexDuGagnant) une seule fois
+</script>
 ```
+
+Les boutons `fire2` et `action2` sont facultatifs : une plateforme plus ancienne ne les envoie pas. `wallplay.js` les rend toujours vrai ou faux. Les clés autorisées dans `controls` sont `move`, `moveX`, `moveY`, `aim`, `jump`, `fire`, `fire2`, `action`, `action2`, `alt`. Chaque texte fait 80 caractères au plus.
+
+Un quadrilatère (`"kind": "quad"`) a exactement 4 points. `homepage`, s’il est présent, est une URL `http` ou `https`. Un message de type inconnu s’ignore : les versions suivantes en ajouteront.
 
 Le niveau est figé pour la partie. Coordonnées : pixels de l’image projetée, origine en haut à gauche. Une forme peut arriver en plusieurs polygones. `level.players` donne `index`, `name` et `color` (`#rrggbb`). `level.realWidthMeters` est la largeur réelle du mur si le joueur l’a mesurée, sinon `null` : dans ce cas, taillez les personnages en proportion de la zone jouable.
 
@@ -262,7 +268,7 @@ Vérifiez l’archive avant l’envoi : ouvrez-la, `game.json` se voit tout de s
 
 ## 5. Déposer
 
-1. Sur le site, créez un compte (e-mail et mot de passe) ou connectez-vous.
+1. Sur le site, créez un compte : e-mail, mot de passe d’au moins 10 caractères, nom affiché (2 à 40 caractères). Ce compte dépose, met à jour et retire ses jeux. Il ne donne pas accès au code de la plateforme.
 2. Ouvrez **Déposer un jeu**.
 3. Glissez le `.zip`, ou cliquez pour le choisir.
 4. **Vérifier et publier**.

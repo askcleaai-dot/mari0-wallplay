@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" width="640" height="280">
+  <rect width="640" height="280" fill="#1b2430"/>
+  <circle cx="160" cy="150" r="28" fill="#ff5a5a"/>
+  <circle cx="300" cy="90" r="22" fill="#ffd23b"/>
+  <circle cx="470" cy="170" r="22" fill="#ffd23b"/>
+  <text x="40" y="250" fill="#ffffff" font-family="Arial, sans-serif" font-size="28" font-weight="700">Étoile murale</text>
+</svg>

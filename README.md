@@ -66,7 +66,7 @@ Le dossier prêt à installer est `mari0-wallplay\dist\mari0` (aussi fourni en `
 3. Dans le catalogue WallPlay : **Installer depuis un dossier…** (choisir `dist\mari0`) ou **Installer depuis un .zip…**.
 4. Nouveau monde, caler les formes, **Jouer**.
 
-Le catalogue **en ligne** accepte les jeux web (une page HTML). Le guide pour y déposer un jeu est dans [docs/ajouter-un-jeu.md](docs/ajouter-un-jeu.md). Mari0, lui, s’installe dans l’application, comme ci-dessus.
+Le catalogue **en ligne** accepte les jeux web. Le dossier [exemple-en-ligne](exemple-en-ligne) s’y dépose avec un compte personnel, sans le code source de mappingprojo. Le guide est dans [docs/ajouter-un-jeu.md](docs/ajouter-un-jeu.md). Mari0, programme LÖVE, s’installe dans l’application, comme ci-dessus.
 
 ## Dossier
 
@@ -75,5 +75,6 @@ mari0/                    jeu LÖVE et module wallplay/
 mari0-wallplay/game.json  manifeste lu par WallPlay
 mari0-wallplay/world.json monde d'exemple
 mari0-wallplay/build.ps1  assemble dist\mari0
+exemple-en-ligne/         jeu web prêt à déposer (compte en ligne, sans mappingprojo)
 docs/ajouter-un-jeu.md    déposer un jeu web sur WallPlay en ligne
 ```
