@@ -1,0 +1,82 @@
+{
+  "format": "wallplay.world-template",
+  "description": "Un niveau, trois plateformes, une rangée de blocs « ? », deux ennemis et une arrivée en haut à droite. Calez le niveau sur votre mur, puis posez les plateformes sur de vraies étagères et l'arrivée sur un cadre.",
+  "shapes": [
+    {
+      "id": "level",
+      "name": "Niveau",
+      "role": "playable",
+      "kind": "quad",
+      "points": [{ "x": 0.04, "y": 0.05 }, { "x": 0.96, "y": 0.05 }, { "x": 0.96, "y": 0.95 }, { "x": 0.04, "y": 0.95 }],
+      "hint": "Le pan de mur où l'on joue. Calez ses 4 coins sur les bords du mur libre : son bord bas sert de sol."
+    },
+    {
+      "id": "start",
+      "name": "Départ",
+      "role": "spawn",
+      "kind": "quad",
+      "points": [{ "x": 0.07, "y": 0.8 }, { "x": 0.13, "y": 0.8 }, { "x": 0.13, "y": 0.94 }, { "x": 0.07, "y": 0.94 }],
+      "hint": "Les joueurs partent d'ici : en bas à gauche, loin de l'arrivée."
+    },
+    {
+      "id": "shelf-low",
+      "name": "Étagère basse",
+      "role": "obstacle",
+      "kind": "quad",
+      "points": [{ "x": 0.2, "y": 0.72 }, { "x": 0.38, "y": 0.72 }, { "x": 0.38, "y": 0.76 }, { "x": 0.2, "y": 0.76 }],
+      "hint": "Première marche : une étagère ou le haut d'un meuble bas."
+    },
+    {
+      "id": "question-blocks",
+      "name": "Blocs ?",
+      "role": "obstacle",
+      "kind": "quad",
+      "tags": ["mari0:question"],
+      "points": [{ "x": 0.24, "y": 0.45 }, { "x": 0.36, "y": 0.45 }, { "x": 0.36, "y": 0.52 }, { "x": 0.24, "y": 0.52 }],
+      "hint": "Au-dessus de l'étagère basse, à portée de saut : un coup de tête donne une pièce ou un champignon."
+    },
+    {
+      "id": "bricks",
+      "name": "Briques",
+      "role": "obstacle",
+      "kind": "quad",
+      "tags": ["mari0:brick"],
+      "points": [{ "x": 0.48, "y": 0.62 }, { "x": 0.62, "y": 0.62 }, { "x": 0.62, "y": 0.69 }, { "x": 0.48, "y": 0.69 }],
+      "hint": "Deuxième marche, un peu plus haut : un rebord de fenêtre, un cadre plat."
+    },
+    {
+      "id": "shelf-high",
+      "name": "Étagère haute",
+      "role": "obstacle",
+      "kind": "quad",
+      "points": [{ "x": 0.7, "y": 0.55 }, { "x": 0.94, "y": 0.55 }, { "x": 0.94, "y": 0.59 }, { "x": 0.7, "y": 0.59 }],
+      "hint": "La dernière marche, juste sous l'arrivée."
+    },
+    {
+      "id": "goomba",
+      "name": "Goomba",
+      "role": "spawn",
+      "kind": "quad",
+      "tags": ["mari0:goomba"],
+      "points": [{ "x": 0.42, "y": 0.86 }, { "x": 0.46, "y": 0.86 }, { "x": 0.46, "y": 0.94 }, { "x": 0.42, "y": 0.94 }],
+      "hint": "Un Goomba part d'ici : au sol, entre le départ et l'arrivée."
+    },
+    {
+      "id": "koopa",
+      "name": "Koopa",
+      "role": "spawn",
+      "kind": "quad",
+      "tags": ["mari0:koopa"],
+      "points": [{ "x": 0.76, "y": 0.86 }, { "x": 0.8, "y": 0.86 }, { "x": 0.8, "y": 0.94 }, { "x": 0.76, "y": 0.94 }],
+      "hint": "Un Koopa part d'ici, sous l'étagère haute."
+    },
+    {
+      "id": "finish",
+      "name": "Arrivée",
+      "role": "goal",
+      "kind": "quad",
+      "points": [{ "x": 0.8, "y": 0.2 }, { "x": 0.92, "y": 0.2 }, { "x": 0.92, "y": 0.42 }, { "x": 0.8, "y": 0.42 }],
+      "hint": "Posez-la sur un objet du mur, en hauteur : un cadre, une horloge. Elle doit être atteignable d'un saut depuis une plateforme."
+    }
+  ]
+}

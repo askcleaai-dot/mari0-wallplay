@@ -1,0 +1,11 @@
+# Construction locale : binaire LÖVE et copie du jeu (voir mari0-wallplay/build.ps1)
+mari0-wallplay/dist/
+
+# Empaquetage local du code de la plateforme, généré pour les essais
+mari0-wallplay/tools/harness.mjs
+
+# Ressources du dépôt d'origine, hors du jeu distribué
+mari0/_DO_NOT_INCLUDE/
+
+.DS_Store
+Thumbs.db

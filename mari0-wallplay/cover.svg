@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" width="640" height="280">
+  <rect width="640" height="280" fill="#5c94fc"/>
+  <!-- sol en briques -->
+  <g fill="#c84c0c" stroke="#000" stroke-width="3">
+    <rect x="0" y="232" width="64" height="48"/><rect x="64" y="232" width="64" height="48"/>
+    <rect x="128" y="232" width="64" height="48"/><rect x="192" y="232" width="64" height="48"/>
+    <rect x="256" y="232" width="64" height="48"/><rect x="320" y="232" width="64" height="48"/>
+    <rect x="384" y="232" width="64" height="48"/><rect x="448" y="232" width="64" height="48"/>
+    <rect x="512" y="232" width="64" height="48"/><rect x="576" y="232" width="64" height="48"/>
+  </g>
+  <!-- blocs ? -->
+  <g stroke="#000" stroke-width="3">
+    <rect x="80" y="120" width="40" height="40" fill="#fc9838"/>
+    <rect x="120" y="120" width="40" height="40" fill="#c84c0c"/>
+    <rect x="160" y="120" width="40" height="40" fill="#fc9838"/>
+  </g>
+  <g font-family="Consolas, monospace" font-weight="bold" font-size="28" fill="#000" text-anchor="middle">
+    <text x="100" y="150">?</text><text x="180" y="150">?</text>
+  </g>
+  <!-- portails -->
+  <ellipse cx="560" cy="150" rx="18" ry="62" fill="none" stroke="#fc9838" stroke-width="10"/>
+  <ellipse cx="560" cy="150" rx="8" ry="50" fill="#fff" opacity="0.35"/>
+  <ellipse cx="250" cy="196" rx="44" ry="12" fill="none" stroke="#3cbcfc" stroke-width="10"/>
+  <!-- titre -->
+  <g font-family="'Arial Black', Arial, sans-serif" font-weight="900" font-size="104" text-anchor="middle" stroke="#000" stroke-width="6" paint-order="stroke">
+    <text x="345" y="112" fill="#fff">MARI<tspan fill="#3cbcfc">0</tspan></text>
+  </g>
+  <text x="345" y="150" font-family="Arial, sans-serif" font-weight="bold" font-size="24" fill="#fff" text-anchor="middle" stroke="#000" stroke-width="4" paint-order="stroke">sur votre mur</text>
+</svg>

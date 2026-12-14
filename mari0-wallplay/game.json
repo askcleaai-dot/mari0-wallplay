@@ -1,0 +1,64 @@
+{
+  "format": "wallplay.game",
+  "protocol": 1,
+  "id": "mari0",
+  "name": "Mari0",
+  "version": "0.1.0",
+  "description": "Mario avec un pistolet à portails, sur votre mur : les étagères deviennent des plateformes, les cadres des arrivées. Le premier joueur qui atteint l'arrivée gagne.",
+  "authors": ["Maurice Guégan et Stabyourself.net (jeu original)", "Adaptation WallPlay"],
+  "license": "MIT",
+  "homepage": "https://github.com/Stabyourself/mari0",
+  "cover": "cover.svg",
+  "runtime": {
+    "mode": "native-capture",
+    "command": "bin/love.exe",
+    "args": ["game"],
+    "windowTitle": "Mari0"
+  },
+  "players": { "min": 1, "max": 4 },
+  "roles": {
+    "playable": {
+      "min": 1,
+      "label": "Niveau",
+      "description": "Le pan de mur où Mario court. Les bords sont des murs, le bas est le sol.",
+      "examples": ["le pan de mur entier", "le mur au-dessus d'un canapé", "une porte"]
+    },
+    "obstacle": {
+      "label": "Plateforme",
+      "description": "Mario marche dessus et s'y cogne ; une étagère fine devient une rangée de blocs. Étiquettes : « Briques » (cassables) ou « Blocs ? » (pièces et champignon).",
+      "examples": ["une étagère", "un rebord de fenêtre", "le haut d'un meuble", "un tableau"]
+    },
+    "goal": {
+      "min": 1,
+      "label": "Arrivée",
+      "description": "Une étoile dorée : le premier joueur qui la touche gagne la course.",
+      "examples": ["un cadre", "une horloge", "une applique"]
+    },
+    "spawn": {
+      "label": "Départ",
+      "description": "Les joueurs partent d'ici. Avec l'étiquette « Goomba » ou « Koopa », c'est un ennemi qui apparaît à la place.",
+      "examples": ["le bas du mur, à gauche", "le dessus d'un meuble"]
+    },
+    "forbidden": {
+      "description": "Jamais éclairée, et Mario s'y cogne comme contre un mur.",
+      "examples": ["une fenêtre", "un miroir", "une télévision"]
+    },
+    "decor": {}
+  },
+  "tagPrefix": "mari0",
+  "tags": [
+    { "id": "mari0:brick", "label": "Briques", "description": "Des briques que Super Mario casse d'un coup de tête.", "appliesTo": ["obstacle"] },
+    { "id": "mari0:question", "label": "Blocs ?", "description": "Des blocs « ? » qui donnent des pièces ; celui du milieu cache un champignon.", "appliesTo": ["obstacle"] },
+    { "id": "mari0:goomba", "label": "Goomba", "description": "Un Goomba apparaît ici au lieu d'un joueur.", "appliesTo": ["spawn"] },
+    { "id": "mari0:koopa", "label": "Koopa", "description": "Un Koopa apparaît ici au lieu d'un joueur.", "appliesTo": ["spawn"] }
+  ],
+  "controls": {
+    "move": "Marcher, s'accroupir (bas), utiliser (haut) ; au clavier, vise aussi",
+    "aim": "Viser avec le pistolet à portails",
+    "jump": "Sauter",
+    "fire": "Courir (maintenir) ; boule de feu avec la fleur",
+    "action": "Tirer le portail bleu",
+    "alt": "Tirer le portail orange"
+  },
+  "world": "world.json"
+}
