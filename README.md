@@ -50,23 +50,27 @@ WallPlay envoie des actions, pas des touches. Mari0 les traduit ainsi.
 
 La fenêtre s’appelle « Mari0 », sans bordure, à la taille exacte de l’image projetée. Le fond est noir : sur le mur, le noir n’éclaire rien. L’arrivée est dessinée par-dessus, en doré.
 
-## Installer ce jeu dans l’application WallPlay
+## Jouer dans WallPlay
 
-Mari0 est un programme Windows (`runtime.mode` : `native-capture`). L’application WallPlay le lance avec LÖVE et capture sa fenêtre.
+Ce dépôt **est** le jeu. Il n’est pas compilé dans la console WallPlay, et il n’est pas un titre de la boutique. La boutique ne garde un jeu téléchargé que le temps d’une session, et elle refuse les programmes. Mari0 s’installe dans **la bibliothèque de la personne**, sur le WallPlay qu’elle a devant elle. Une autre personne avec le même zip fait la même installation chez elle : rien n’est enregistré sur une console en particulier.
 
-1. Installer LÖVE 11.5 : `winget install Love2d.Love2d --version 11.5`
-2. Depuis `mari0-wallplay` :
+1. Télécharger [mari0-wallplay.zip](https://github.com/askcleaai-dot/mari0-wallplay/releases/latest) (le jeu entier : code, images, sons, et LÖVE 11.5 dans `bin\`).
+2. Ouvrir WallPlay, **Bibliothèque**, **Installer un .zip…**, choisir cette archive.
+3. Accepter l’avertissement : c’est un programme Windows, WallPlay le lance et capture sa fenêtre.
+4. Ouvrir Mari0, **Nouveau monde**, caler les formes sur le mur, **Jouer**.
+
+WallPlay copie le jeu dans `%APPDATA%\WallPlay\games\mari0`. Cette copie reste après un redémarrage. **Désinstaller**, sur la page du jeu, l’enlève. Le dossier de la console et la boutique ne sont pas modifiés.
+
+Pour reconstruire l’archive soi-même (LÖVE 11.5 installé, `winget install Love2d.Love2d --version 11.5`) :
 
 ```powershell
+cd mari0-wallplay
 .\build.ps1 -Zip
 ```
 
-Le dossier prêt à installer est `mari0-wallplay\dist\mari0` (aussi fourni en `dist\mari0-wallplay.zip`). Il contient `game.json`, le monde d’exemple, la jaquette, LÖVE dans `bin\` et le jeu dans `game\`.
+L’archive produite est `mari0-wallplay\dist\mari0-wallplay.zip`.
 
-3. Dans le catalogue WallPlay : **Installer depuis un dossier…** (choisir `dist\mari0`) ou **Installer depuis un .zip…**.
-4. Nouveau monde, caler les formes, **Jouer**.
-
-Le catalogue **en ligne** accepte les jeux web. Le dossier [exemple-en-ligne](exemple-en-ligne) s’y dépose avec un compte personnel, sans le code source de mappingprojo. Le guide est dans [docs/ajouter-un-jeu.md](docs/ajouter-un-jeu.md). Mari0, programme LÖVE, s’installe dans l’application, comme ci-dessus.
+Le dossier [exemple-en-ligne](exemple-en-ligne) est un autre jeu, en page web, pour le site. Le guide est dans [docs/ajouter-un-jeu.md](docs/ajouter-un-jeu.md). Mari0 ne passe pas par ce site.
 
 ## Dossier
 
